@@ -1,0 +1,12 @@
+{
+  "bank": "Demo Bank (fictional)",
+  "product": "SecureGrow Plan (fictional)",
+  "facts": {
+    "returns": {"guaranteed": false, "source": "Returns", "evidence": {"page": 2}, "say": "Returns depend on the market and are not guaranteed."},
+    "lock_in": {"years": 5, "source": "Lock-in", "evidence": {"page": 2}, "say": "There is a 5-year lock-in."},
+    "withdrawal": {"allowed_before_lock_in": false, "source": "Withdrawal", "evidence": {"page": 2}, "say": "You cannot withdraw before 5 years."},
+    "charges": {"no_charges": false, "fund_management_percent": 1.35, "premium_allocation_percent": 3, "source": "Charges", "evidence": {"page": 3}, "say": "There are charges: 3 percent on each premium and 1.35 percent a year for fund management."},
+    "bundling": {"required": false, "source": "Optional cover", "evidence": {"page": 3}, "say": "Insurance cover is optional. It is not required to buy this plan."}
+  },
+  "required_disclosures": ["returns", "lock_in", "charges"]
+}

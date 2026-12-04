@@ -1,0 +1,9 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# generated
+__pycache__/
+*.pyc
+runtime/

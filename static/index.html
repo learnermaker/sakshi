@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakshi: a witness at the bank desk</title>
+<link rel="icon" type="image/png" href="/static/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/copilot.css">
+</head>
+<body>
+<a class="skip" href="#feed">Skip to the conversation</a>
+<div class="wrap">
+
+<!-- 1. hero: straight into the Copilot with the saved settings -->
+<section id="landing" class="screen">
+  <div class="landing-top"><a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/static/brand/mark-light.png"><img src="/static/brand/mark.png" alt="" width="40" height="40"></picture><b>Sakshi</b></a><nav class="topnav" aria-label="Pages"><button class="linkish" data-kb>Key facts</button><a href="/compliance" target="_blank" rel="noopener">Compliance desk</a></nav></div>
+  <div class="hero">
+    <h1 class="word">Sakshi</h1>
+    <p class="means"><span lang="ta">சாட்சி</span> <span lang="ml">സാക്ഷി</span> <span class="en">means witness. She sits in on a product sale at the bank counter and checks what the seller says.</span></p>
+    <p class="lede">Every claim is checked against the product's key facts. A wrong claim gets the seller a private note. If the seller does not fix it, Sakshi tells the customer, in the customer's language: Tamil, Malayalam or English.</p>
+    <div class="cta">
+      <button class="primary" id="go-copilot">Start a sale</button>
+      <a href="/compliance" target="_blank" rel="noopener">Open the compliance desk</a>
+    </div>
+  </div>
+  <figure class="hero-demo">
+    <figcaption>One line in Sakshi's register, from a sale in Tamil</figcaption>
+    <div class="witness" aria-label="Example: what Sakshi heard, checked and did">
+      <div class="w-seal"><img src="/static/brand/mark.png" alt="" width="28" height="28"><b>Sakshi</b><small>Line 3</small></div>
+      <dl class="w-row">
+        <div class="w-cell"><dt>Heard</dt><dd>Seller: “Ithu lock-in 3 years mattum. Easy.”<small>It is only a 3-year lock-in.</small></dd></div>
+        <div class="w-cell"><dt>Claim</dt><dd>Lock-in: “lock-in 3 years”</dd></div>
+        <div class="w-cell"><dt>Checked against</dt><dd>There is a 5-year lock-in.<small>Lock-in section, key facts, page 2</small></dd></div>
+        <div class="w-cell w-verdict" data-v="bad"><dt>Verdict</dt><dd><span class="verdict">Contradicts</span></dd></div>
+        <div class="w-cell"><dt>What she did</dt><dd>Nudged the seller privately.<small>Only the seller sees the note. If it is not corrected by the next pause, she tells the customer.</small></dd></div>
+      </dl>
+    </div>
+  </figure>
+  <ul class="branches" aria-label="What happens next">
+    <li><b>The seller corrects it.</b> Sakshi stays silent. The customer heard it right from the seller.</li>
+    <li><b>The seller does not.</b> Sakshi says the fact to the customer, in the customer's language.</li>
+    <li><b>The customer repeats a term wrong at signing.</b> Sakshi holds the sale for a compliance officer.</li>
+  </ul>
+  <div id="busy" class="busy" role="status" hidden><span id="busy-text"></span> <button id="watch" class="quiet">Watch it</button></div>
+  <p class="muted source">From 1 January 2027 a misleading pitch is mis-selling under RBI rules (RBI/2026-27/115, 15 June 2026). Fictional bank and plan. The seller, the customer and Sakshi are three separate AI agents; you can play either person. About US$0.05 a play.</p>
+  <p class="limits" id="mode">Connecting…</p>
+</section>
+
+<!-- 1b. start flow: scenario, your part, a short card, then Start. Nothing plays before Start. -->
+<section id="start" class="screen" hidden>
+  <div class="landing-top"><a class="brand small" href="/" aria-label="Sakshi home"><img src="/static/brand/mark.png" alt="" width="32" height="32"><b>Sakshi</b></a><nav class="topnav" aria-label="Pages"><button class="linkish" data-kb>Key facts</button><a href="/compliance" target="_blank" rel="noopener">Compliance desk</a></nav></div>
+  <ol class="crumbs" aria-label="Steps"><li id="cr-1">Scenario</li><li id="cr-2">Your part</li><li id="cr-3">Read, then start</li></ol>
+  <div id="st-1" class="st-step">
+    <h1>What should Sakshi be tested on?</h1>
+    <p class="muted">Each one is a short sale with the synthetic SecureGrow plan and computer voices. Pick one; nothing plays until you press Start.</p>
+    <div class="scen" id="scenarios" role="radiogroup" aria-label="Scenario">
+      <div class="scen-head" aria-hidden="true"><span>Scenario</span><span>What happens</span><span>What Sakshi should do</span><span>How you can tell</span></div>
+    </div>
+  </div>
+  <div id="st-2" class="st-step" hidden>
+    <h1>Which part do you take?</h1>
+    <p class="muted" id="st-2-note">You take one part. The others are AI agents. Sakshi is always an AI.</p>
+    <div class="parts" id="parts" role="radiogroup" aria-label="Your part"></div>
+    <div class="row"><button id="st-back-2" class="quiet">Back</button></div>
+  </div>
+  <div id="st-3" class="st-step" hidden>
+    <h1 id="st-3-title"></h1>
+    <dl class="brief" id="brief"></dl>
+    <label id="st-approved" class="approved" hidden><input type="checkbox" id="st-use-approved"> <span id="st-approved-text"></span></label>
+    <p id="st-mic" class="muted" hidden></p>
+    <p id="st-error" role="alert" class="warn" hidden></p>
+    <div class="row"><button id="st-go" class="primary big">Start</button><button id="st-back-3" class="quiet">Back</button><span class="muted" id="st-cost"></span></div>
+  </div>
+</section>
+
+<!-- 2. the seller's counter tablet: Sakshi Copilot -->
+<section id="stage" class="screen" hidden>
+  <header class="topbar">
+    <a class="brand small" href="/" aria-label="Sakshi home"><img src="/static/brand/mark.png" alt="" width="32" height="32"><b>Sakshi Copilot</b></a>
+    <nav class="topnav stage-nav" aria-label="Pages"><button class="linkish" data-kb>Key facts</button><a href="/compliance" target="_blank" rel="noopener">Compliance desk</a></nav>
+    <span class="spacer"></span>
+    <label id="who-toggle" class="as" hidden>Speaking as
+      <span class="seg"><label><input type="radio" name="microle" value="seller" checked> Seller</label><label><input type="radio" name="microle" value="customer"> Customer</label></span></label>
+    <span id="speaking-as" class="chip as-chip" hidden></span>
+    <button id="mic" class="mic" aria-pressed="false" aria-label="Microphone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2Z"/></svg><span id="mic-label">Mic</span></button>
+    <label class="switch" title="Open mic: Sakshi hears you without pressing. Off: hold the mic button or the space bar to talk."><input type="checkbox" id="openmic" checked> Open mic</label>
+    <button id="console-toggle" class="quiet" aria-expanded="false" aria-controls="console" aria-keyshortcuts="C" title="Demo console (C)">Demo console <kbd>C</kbd></button>
+    <button id="stop" class="quiet">Stop</button>
+  </header>
+  <div id="watchbar" class="busy" role="status" hidden><span>You are watching a sale in progress. You can see and hear it, not control it.</span> <button id="watch-back" class="quiet">Back</button></div>
+  <div id="alert" role="alert" hidden></div>
+  <div id="floorbar" role="status" hidden></div>
+  <p class="mic-note"><span class="chip" id="modechip" hidden></span> <span class="chip" id="langchip" hidden></span> <span id="mic-note" class="muted" aria-live="polite"></span></p>
+
+  <div id="scn-strip" class="scn-strip" hidden>
+    <span id="scn-text"></span>
+    <span class="scn-actions"><span class="seg" id="scn-parts" hidden><label><input type="radio" name="livepart" value="watch"> Watch</label><label><input type="radio" name="livepart" value="seller"> Seller</label><label><input type="radio" name="livepart" value="customer"> Customer</label></span>
+      <button id="scn-change" class="quiet" aria-expanded="false">Change part</button><button id="scn-end" class="quiet">End</button></span>
+  </div>
+  <section id="witness" class="witness live" aria-label="Sakshi's register: what she heard, what she checked and what she did">
+    <div class="w-seal"><img src="/static/brand/mark.png" alt="" width="28" height="28"><b>Sakshi</b>
+      <div id="presence" class="presence idle" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="presence-text">Ready</span></div>
+      <small id="w-entry">No lines yet</small>
+      <button id="kb-chip" class="kb" aria-haspopup="dialog" aria-controls="kb-sheet" hidden>Key facts</button></div>
+    <dl class="w-row">
+      <div class="w-cell" id="wc-heard"><dt>Heard</dt><dd><span id="w-heard">Waiting for the first line.</span><small id="w-gloss"></small></dd></div>
+      <div class="w-cell" id="wc-claim"><dt>Claim</dt><dd id="w-claim">None yet</dd></div>
+      <div class="w-cell" id="wc-fact"><dt>Checked against</dt><dd><span id="w-fact">The product's key facts</span><small id="w-source"></small></dd></div>
+      <div class="w-cell w-verdict" id="wc-verdict"><dt>Verdict</dt><dd><span class="verdict" id="w-verdict">None yet</span></dd></div>
+      <div class="w-cell" id="wc-did"><dt>What she did</dt><dd><span id="w-did" aria-live="polite">Listening.</span><small id="w-why"></small></dd></div>
+    </dl>
+  </section>
+
+  <div class="cp">
+    <aside class="side" aria-label="Customer and required terms">
+      <div class="box custcard" id="custcard">
+        <div class="avatar" aria-hidden="true">MR</div>
+        <div><b>Meena Raman</b> <small>customer (fictional)</small><small id="cc-product">SecureGrow Plan (fictional)</small></div>
+      </div>
+      <div class="box tracker" id="tracker">
+        <div class="track-head"><h2>Required terms</h2><span id="track-count" class="muted">0 of 0</span></div>
+        <div class="bar-track" aria-hidden="true"><i id="track-bar"></i></div>
+        <ul id="terms" aria-label="Disclosure tracker"></ul>
+      </div>
+      <figure id="pip" class="pip" aria-label="Customer's screen">
+        <button id="pip-toggle" class="pip-head" aria-expanded="false" aria-controls="pip-body"><span>Customer's screen</span><span class="muted" id="pip-hint">enlarge</span></button>
+        <div class="pip-ask"><button id="ask-stage" class="primary" hidden>Ask Sakshi</button><small>The customer can ask her a question, in any language, at any time.</small></div>
+        <div id="pip-body" class="pip-body"><ol id="pip-lines"></ol><div id="receipt"></div></div>
+      </figure>
+    </aside>
+
+    <main class="conv">
+      <ol id="feed" aria-live="polite" aria-label="Conversation, with English subtitles"></ol>
+    </main>
+  </div>
+
+  <footer class="dock" id="dock">
+    <div class="dock-sign">
+      <button id="sign-stage" class="primary big">Ready to sign</button>
+      <small id="sign-note" class="sign-note" aria-live="polite"></small>
+    </div>
+    <div class="dock-teach"><span class="label">Teach-back</span><span id="teach-state" class="chip grey">Not started</span></div>
+    <button id="done-stage" hidden>Customer has finished</button>
+    <div class="dock-out" id="outcome-box" hidden>
+      <p id="did-sum" class="did-sum"></p><button id="another" class="quiet">Try another scenario</button><div class="stamp" id="stamp"></div><div><div id="outcome-reason" class="muted"></div><div class="core" id="core"></div><a id="desk-link" href="/compliance" target="_blank" rel="noopener">Open in the compliance desk</a></div></div>
+  </footer>
+
+  <!-- 3. Demo console: a drawer on the right, a bottom sheet on a phone -->
+  <aside id="console" class="console" aria-label="Demo console" hidden>
+    <div class="console-head"><h2>Demo console</h2><button id="console-close" class="quiet" aria-label="Close the demo console">Close</button></div>
+    <div class="tabs" role="tablist" aria-label="Demo console sections">
+      <button role="tab" id="tab-roles" aria-controls="pane-roles" data-pane="roles">Roles</button>
+      <button role="tab" id="tab-prompts" aria-controls="pane-prompts" data-pane="prompts">Personas and prompts</button>
+      <button role="tab" id="tab-settings" aria-controls="pane-settings" data-pane="settings">Settings</button>
+      <button role="tab" id="tab-agents" aria-controls="pane-agents" data-pane="agents">Agents</button>
+      <button role="tab" id="tab-trace" aria-controls="pane-trace" data-pane="trace">Trace</button>
+      <button role="tab" id="tab-live" aria-controls="pane-live" data-pane="live">Live features</button>
+      <button role="tab" id="tab-cost" aria-controls="pane-cost" data-pane="cost">Latency and cost</button>
+      <button role="tab" id="tab-replay" aria-controls="pane-replay" data-pane="replay">Recorded replay</button>
+    </div>
+    <div class="panes">
+      <section role="tabpanel" id="pane-roles" aria-labelledby="tab-roles">
+        <p class="muted">Who plays whom. During a play the switch is live: pick Me and your microphone becomes that role; pick AI and an agent takes it back. Sakshi is always an AI agent.</p>
+        <div class="field"><span>Seller</span><div class="seg" data-key="seller"><label><input type="radio" name="seller" value="ai"> AI agent</label><label><input type="radio" name="seller" value="me"> Me</label></div></div>
+        <div class="field"><span>Customer</span><div class="seg" data-key="customer"><label><input type="radio" name="customer" value="ai"> AI agent</label><label><input type="radio" name="customer" value="me"> Me</label></div></div>
+        <small>There is no speaker identification: the microphone belongs to the role you take. If you play both, choose with “Speaking as”.</small>
+        <label id="overtalk-label"><input type="checkbox" id="overtalk"> Headphones on: let me speak over the agents</label>
+      </section>
+      <section role="tabpanel" id="pane-prompts" aria-labelledby="tab-prompts" hidden>
+        <div class="prompts">
+          <details id="p-seller"><summary>Seller agent <span class="chip" id="p-seller-state"></span><span class="count"></span></summary><textarea id="seller_prompt" maxlength="2000" aria-label="Seller system prompt"></textarea><div class="row"><button class="quiet" data-reset="seller">Use the default</button></div></details>
+          <details id="p-customer"><summary>Customer agent <span class="chip" id="p-customer-state"></span><span class="count"></span></summary><textarea id="customer_prompt" maxlength="2000" aria-label="Customer system prompt"></textarea><div class="row"><button class="quiet" data-reset="customer">Use the default</button></div></details>
+          <details><summary>Sakshi (fixed, not editable)</summary><pre class="fixed" id="sakshi_prompt"></pre>
+            <p><b>Guardrails that no setting can change</b></p><ul class="guard" id="guardrails"></ul></details>
+        </div>
+      </section>
+      <section role="tabpanel" id="pane-settings" aria-labelledby="tab-settings" hidden>
+        <div class="field"><span>Language of the sale</span><div class="seg" data-key="language" id="language"></div></div>
+        <div class="field"><span>Branch ambience (third-party sound effects)</span><div class="seg" data-key="ambience"><label><input type="radio" name="ambience" value="off"> Off</label><label><input type="radio" name="ambience" value="low"> Low</label><label><input type="radio" name="ambience" value="high"> High</label></div>
+          <small>Mixed into what the listener hears, at 15 dB (low) or 5 dB (high) over the speech, and played softly here.</small></div>
+        <div class="field"><span>Sakshi speaks after <b id="silence-label">6</b> s of silence</span><input type="range" id="silence_s" min="3" max="12" step="1" aria-label="Silence timer in seconds" style="width:100%"></div>
+        <div class="field"><span>False claims the seller makes (one or two)</span><div id="claims"></div></div>
+        <div class="field"><span>When Sakshi nudges the seller</span><select id="corrects" aria-label="When nudged"></select></div>
+        <div class="field"><span>The customer</span>
+          <label><input type="checkbox" id="asks"> Asks Sakshi a question</label>
+          <label><input type="checkbox" id="interrupts"> Interrupts her answer</label>
+          <label><input type="checkbox" id="teach_wrong"> Gets one term wrong in the teach-back</label></div>
+        <p class="muted" id="setup-note"></p>
+        <small>Language, ambience, claims and the customer's behaviour apply to the next play.</small>
+      </section>
+      <section role="tabpanel" id="pane-agents" aria-labelledby="tab-agents" hidden>
+        <p class="muted" id="agents-empty">The agents appear when a play starts.</p><div id="agents"></div>
+      </section>
+      <section role="tabpanel" id="pane-trace" aria-labelledby="tab-trace" hidden>
+        <div id="trace-head"></div>
+        <ul id="trace" aria-live="off"></ul>
+      </section>
+      <section role="tabpanel" id="pane-live" aria-labelledby="tab-live" hidden>
+        <p class="muted">What Sakshi's Gemini Live session is doing right now, counted from the events it sends.</p>
+        <dl class="livefacts">
+          <div><dt>Transcription</dt><dd id="lv-caption">Waiting for speech</dd></div>
+          <div><dt>Barge-ins (the customer spoke over her)</dt><dd id="lv-barge">0</dd></div>
+          <div><dt>Fact lookups (get_fact tool)</dt><dd id="lv-tools">none yet</dd></div>
+          <div><dt>Session resumption handle</dt><dd id="lv-resume">0 refreshed, 0 go-away notices</dd></div>
+          <div><dt>Time to first audio</dt><dd id="lv-ttfa">–</dd></div>
+        </dl>
+        <small>Sakshi decides nothing by herself: code decides when she speaks. That is why proactive audio, where the model chooses when to talk, is off.</small>
+      </section>
+      <section role="tabpanel" id="pane-cost" aria-labelledby="tab-cost" hidden>
+        <div class="meters">
+          <div class="meter"><b id="m-detect">–</b><small>speech to private nudge</small></div>
+          <div class="meter"><b id="m-speak">–</b><small id="m-speak-label">to Sakshi's voice</small></div>
+          <div class="meter wide"><b id="m-cost">US$ 0.000</b><small id="m-cost-label">model cost of this play</small></div>
+        </div>
+        <p id="latency" class="muted" role="status"></p>
+        <p class="muted">The nudge time is measured from the end of the seller's speech. A play stops at the spending cap shown above.</p>
+      </section>
+      <section role="tabpanel" id="pane-replay" aria-labelledby="tab-replay" hidden>
+        <p class="muted">A recorded replay feeds bundled synthetic clips through the same listener and voice. It needs no microphone and no agents, so it is the fallback if a live play is not wanted.</p>
+        <button id="go-replay">Play the recorded replay</button>
+        <details class="tools"><summary>Test tools</summary>
+          <div class="row"><select id="case" aria-label="Line to say"></select><button id="say">Say this line (simulated)</button></div>
+          <label>Play a recorded line as the human role <input type="file" id="clip" accept="audio/*"></label>
+        </details>
+      </section>
+    </div>
+    <div class="console-foot"><button id="newplay" class="primary">Start a new play</button><button id="tour" class="quiet">Quick tour</button><button id="reset" class="quiet">Reset to defaults</button></div>
+  </aside>
+
+
+  <button id="console-tab" class="console-tab" aria-controls="console" aria-keyshortcuts="C">Demo console</button>
+
+  <div id="coach" class="coachmark" role="dialog" aria-label="Quick tour" hidden>
+    <p id="coach-text"></p>
+    <div class="row"><button id="coach-next" class="primary">Next</button><button id="coach-skip" class="quiet">Skip tour</button><small id="coach-step"></small></div>
+  </div>
+</section>
+
+<!-- role pages for a second device: ?view=seller shows the private nudges, ?view=customer is the customer's screen -->
+<div id="roles">
+  <section id="role-customer"><h2>Customer</h2>
+    <div class="row"><button id="consent">I agree, listen</button><button id="stop-role">Stop listening</button></div>
+    <label><input type="checkbox" id="usemic"> Listen through the microphone (headphones help)</label>
+    <div class="row"><button id="ask" aria-pressed="false">Ask Sakshi</button></div>
+    <p id="role-latency" role="status"></p><div id="said" aria-live="assertive"></div><div id="role-receipt"></div>
+  </section>
+  <section id="role-seller"><h2>Seller (private)</h2><div id="nudge" aria-live="polite"></div>
+    <div class="row"><button id="ack">I will correct it</button><button id="sign">Ready to sign</button><button id="done">Customer has finished answering</button></div>
+  </section>
+</div>
+</div>
+<aside id="kb-sheet" class="sheet" role="dialog" aria-label="What Sakshi checks against" hidden>
+  <div class="console-head"><h2>Key facts</h2><button id="kb-close" class="quiet" aria-label="Close the key facts">Close</button></div>
+  <p class="muted" id="kb-sub"></p>
+  <ul id="kb-list" class="kb-list"></ul>
+  <div class="row"><button id="kb-restore">Restore default key facts</button><span id="kb-note" class="muted" role="status"></span></div>
+  <p class="muted"><a href="/compliance#onboard" target="_blank" rel="noopener">Onboard another product</a> on the compliance desk: a person approves every fact.</p>
+</aside>
+<script src="/static/app.js"></script>
+</body>
+</html>

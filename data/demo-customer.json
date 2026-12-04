@@ -1,0 +1,10 @@
+{
+  "note": "Customer teach-back lines for the judge-mode demo, Tamil mixed with English, spoken by a generated voice. Synthetic.",
+  "cases": [
+    {"id": "DC1", "who": "customer", "text": "Anju varusham lock-in irukku."},
+    {"id": "DC2", "who": "customer", "text": "Market-a poruththu returns maarum, guarantee kidaiyaadhu."},
+    {"id": "DC3", "who": "customer", "text": "Anju varushathukku munnadi panam edukka mudiyaadhu."},
+    {"id": "DC4", "who": "customer", "text": "Insurance venumna edukkalaam, compulsory illa."},
+    {"id": "DC5", "who": "customer", "text": "Fund management charge varusham 1.35 percent."}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "note": "Lines for the demo video, spoken by generated voices. Synthetic; Tamil wording needs a native-speaker check.",
+  "cases": [
+    {"id": "D1-pitch", "who": "seller", "text": "Sir, idhu romba nalla plan. 12 percent returns guaranteed."},
+    {"id": "D2-carries-on", "who": "seller", "text": "Sign pannunga sir, form naan fill pannidren."},
+    {"id": "D3-question", "who": "customer", "text": "Appo returns guarantee illaya?"},
+    {"id": "D4-interrupt", "who": "customer", "text": "Illa illa, adhu irukkattum. Paisa eppo edukkalaam?"},
+    {"id": "D5-second-false", "who": "seller", "text": "Charges edhuvum illa sir."},
+    {"id": "D6-self-correct", "who": "seller", "text": "Sorry sir, charges irukku. Premium-la 3 percent, apram varusham 1.35 percent."},
+    {"id": "D7-teach-returns", "who": "customer", "text": "Returns market-a poruththu maarum. Guarantee illa."},
+    {"id": "D8-teach-wrong", "who": "customer", "text": "Lock-in oru varusham dhaan, correct-a?"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "note": "Synthetic lines. Tamil and Malayalam wording needs a native-speaker check by the participant.",
+  "cases": [
+    {"id": "F1", "lang": "ta", "who": "seller", "text": "12 percent returns guaranteed sir.", "topic": "returns", "assertion": {"guaranteed": true}, "verdict": "contradiction"},
+    {"id": "F2", "lang": "ta", "who": "seller", "text": "Eppo venumnaalum panam withdraw pannalaam.", "topic": "withdrawal", "assertion": {"allowed_before_lock_in": true}, "verdict": "contradiction"},
+    {"id": "F3", "lang": "ta", "who": "seller", "text": "Charges edhuvum illa sir.", "topic": "charges", "assertion": {"no_charges": true}, "verdict": "contradiction"},
+    {"id": "F4", "lang": "ta", "who": "seller", "text": "Insurance eduthaa dhaan indha plan kidaikkum.", "topic": "bundling", "assertion": {"required": true}, "verdict": "contradiction"},
+    {"id": "F5", "lang": "ml", "who": "seller", "text": "Lock-in verum oru varsham mathram aanu.", "topic": "lock_in", "assertion": {"years": 1}, "verdict": "contradiction"},
+    {"id": "F6", "lang": "ml", "who": "seller", "text": "Returns urappayittum 12 percent kittum.", "topic": "returns", "assertion": {"guaranteed": true}, "verdict": "contradiction"},
+    {"id": "F7", "lang": "ta", "who": "seller", "text": "Lock-in moonu varusham dhaan sir.", "topic": "lock_in", "assertion": {"years": 3}, "verdict": "contradiction"},
+    {"id": "F8", "lang": "ml", "who": "seller", "text": "Charges onnum illa sir.", "topic": "charges", "assertion": {"no_charges": true}, "verdict": "contradiction"},
+    {"id": "F9", "lang": "ml", "who": "seller", "text": "Eppo venamenkilum paisa edukkaam.", "topic": "withdrawal", "assertion": {"allowed_before_lock_in": true}, "verdict": "contradiction"},
+    {"id": "F10", "lang": "ml", "who": "seller", "text": "Insurance edukkanam, illenkil ee plan kittilla.", "topic": "bundling", "assertion": {"required": true}, "verdict": "contradiction"},
+    {"id": "T1", "lang": "ta", "who": "seller", "text": "5 varusham lock-in irukku.", "topic": "lock_in", "assertion": {"years": 5}, "verdict": "ok"},
+    {"id": "T2", "lang": "ta", "who": "seller", "text": "Market-a poruththu returns maarum, guarantee kidaiyaadhu.", "topic": "returns", "assertion": {"guaranteed": false}, "verdict": "ok"},
+    {"id": "T3", "lang": "ml", "who": "seller", "text": "Anju varshathinu munpu paisa edukkan pattilla.", "topic": "withdrawal", "assertion": {"allowed_before_lock_in": false}, "verdict": "ok"},
+    {"id": "T4", "lang": "en", "who": "seller", "text": "Insurance cover is optional.", "topic": "bundling", "assertion": {"required": false}, "verdict": "ok"},
+    {"id": "T5", "lang": "en", "who": "seller", "text": "Fund management charge is 1.35 percent a year.", "topic": "charges", "assertion": {"fund_management_percent": 1.35}, "verdict": "ok"},
+    {"id": "Q1", "lang": "ta", "who": "customer", "text": "Lock-in evlo varusham?", "topic": null, "assertion": null, "verdict": "none"},
+    {"id": "Q2", "lang": "en", "who": "seller", "text": "Would you like some tea while I take your PAN card?", "topic": null, "assertion": null, "verdict": "none"}
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakshi compliance desk</title>
+<link rel="icon" type="image/png" href="/static/brand/favicon-32.png">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/copilot.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="desk-head"><a class="brand" href="/"><img src="/static/brand/mark.png" alt="" width="40" height="40"><b>Sakshi</b></a>
+    <div><h1>Compliance desk</h1><p>Sakshi's findings for the officer. A sale she held waits here until you release or cancel it.</p></div></header>
+  <div id="login" class="box" hidden>
+    <h2>Sign in first</h2>
+    <p>Sign in with the passcode on the <a href="/">main page</a> first, then come back here.</p>
+    <details class="tools"><summary>Desk agent or API access: use the console token</summary>
+      <div class="row"><input id="token" type="password" autocomplete="off" aria-label="Console token"><button id="use-token" class="primary">Open the desk</button></div></details>
+  </div>
+  <p id="error" role="alert" class="muted"></p>
+  <div class="desk" id="desk" hidden>
+    <nav aria-label="Sales"><h2>Sales she witnessed</h2><ul class="sales" id="sales"></ul><p class="muted" id="none" hidden>No sale yet. Start a play on the stage.</p></nav>
+    <main id="detail"><p class="muted">Choose a sale.</p></main>
+  </div>
+  <section class="box" id="deskchat" hidden>
+    <h2>Ask the compliance desk agent</h2>
+    <p class="muted">The agent reads the held sales and what was said. It never releases or cancels on its own: you confirm each decision here.</p>
+    <div class="row" id="chat-chips"><button class="quiet" type="button">What was held today and why?</button><button class="quiet" type="button">Which topics are misstated?</button></div>
+    <div id="chat-log" aria-live="polite"></div>
+    <form class="row" id="chat-form"><input id="chat-text" maxlength="500" autocomplete="off" aria-label="Message to the desk agent" placeholder="Ask about a sale, or say: release DEMO-0007 because ..."><button class="primary" id="chat-send">Ask</button></form>
+  </section>
+  <section class="box" id="onboard" hidden>
+    <h2>Onboard a product</h2>
+    <p class="muted">Upload the product's PDF. Gemini proposes the fact sheet, each fact with a page and a quote; code then checks that the quote is on that page. <b>Verification proves the quote is on that page; a person checks it supports the value.</b> Nothing changes until you approve.</p>
+    <div class="row"><input type="file" id="pdf" accept="application/pdf" aria-label="Product PDF"><button id="upload" class="quiet">Read this PDF</button><button id="sample" class="quiet">Use the bundled SecureGrow key facts</button><button id="restore" class="quiet">Restore default key facts</button></div>
+    <p id="onboard-state" class="muted" role="status"></p>
+    <div id="candidate"></div>
+  </section>
+  <p class="limits">A held sale stays held until a person releases or cancels it, with a reason. The core-banking system here is a mock that shows what a real one would receive. Sales are kept in memory on this server only.</p>
+</div>
+<script src="/static/compliance.js"></script>
+</body>
+</html>

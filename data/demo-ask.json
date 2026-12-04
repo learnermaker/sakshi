@@ -1,0 +1,7 @@
+{
+  "note": "Customer question and interruption for the judge-mode demo, Tamil mixed with English, generated voice. Synthetic.",
+  "cases": [
+    {"id": "ASK1", "who": "customer", "text": "Charges enna? Exit panna enna aagum?"},
+    {"id": "ASK2", "who": "customer", "text": "Wait, lock-in evvalavu?"}
+  ]
+}
