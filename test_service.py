@@ -134,7 +134,9 @@ class A2A(unittest.IsolatedAsyncioTestCase):
                 async with httpx.AsyncClient(transport=transport, base_url="http://localhost:8765") as plain:
                     for path in ("/.well-known/agent-card.json", "/a2a/.well-known/agent-card.json"):
                         card = (await plain.get(path)).json()  # no token: the card is public
-                        self.assertEqual(card["name"], "sakshi_checks")
+                        self.assertEqual(card["name"], "Sakshi checks")
+                        self.assertEqual([k["id"] for k in card["skills"]], ["check_claim", "required_disclosures", "explain_term"])
+                        self.assertTrue(all(k["examples"] and k["tags"] and k["description"] for k in card["skills"]))
                         self.assertIn("console_token", card["securitySchemes"])
                         self.assertEqual(card["securitySchemes"]["console_token"]["apiKeySecurityScheme"]["name"], "x-console-token")
                         self.assertNotIn("test-token", str(card))
