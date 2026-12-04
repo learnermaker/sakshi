@@ -8,15 +8,15 @@ This guide shows how another team, a contact centre or another agent can plug th
 
 ![Sakshi as a service: channels on the left, one Sakshi core in the middle, held sales and the Compliance Desk on the right.](sakshi-service.png)
 
-> **Status.** "Today" means it runs in the hosted demo. "Next" means designed but **not built**. Endpoint, skill and
-> field names marked *planned* may change when the code lands. There is no MCP server.
+> **Status.** "Today" means it runs in the hosted demo. "Next" means designed but **not built**. Endpoint, skill, tool and
+> field names marked *planned* may change when the code lands. The MCP server is *planned*, not built.
 
 ## The three planes
 
 | Plane | What it carries | Today | Next |
 |---|---|---|---|
 | **Voice** | The **Witness stream**: a WebSocket where the host sends audio per speaker and receives events (claims, verdicts, nudges, hold) and Sakshi's own audio | `/ws`, used by the app. Documented as **Witness stream v0** (one play at a time, app-shaped events) | **v1**: concurrent sessions, a tenant id, a stable event schema, per-tenant keys |
-| **Agent and control** | Calls that need an answer, not a conversation | Nothing public | `POST /api/v1/check` (a line of text or a short clip in, claims with verdicts, the true fact and page, a private note for the seller and what Sakshi would tell the customer out). An **A2A agent** with an Agent Card, registrable in Agent Registry (skill names *planned*: `check_claim`, `explain_term`, `witness_conversation`) |
+| **Agent and control** | Calls that need an answer, not a conversation | Nothing public | `POST /api/v1/check` (a line of text or a short clip in, claims with verdicts, the true fact and page, a private note for the seller and what Sakshi would tell the customer out). An **A2A agent** with an Agent Card, registrable in Agent Registry (skill names *planned*: `check_claim`, `explain_term`, `witness_conversation`). An **MCP server**, over stdio and over HTTP at `/mcp`, with tools `check_claim`, `required_disclosures`, `explain_term` and `get_fact` (*planned*) |
 | **Back office** | What happens after a hold | Held sales in Firestore, then the **Compliance Desk** (ADK agent on Agent Runtime); a release needs the officer's confirmation | The same records for every channel, with a tenant id |
 
 All three planes run on one core. The core takes a turn (`speaker`, text or audio, language, time) plus a product and
@@ -61,6 +61,7 @@ holds as every other channel.
 | Witness stream **v0** (`/ws`) as used by the app | **Today** (single play at a time) |
 | Channel-free core, `POST /api/v1/check`, A2A agent with Agent Card | **Next** (in progress; names *planned*) |
 | Witness stream **v1**, tenants and keys, contact-centre and bot adapters, Agent Registry entry | **Next** |
-| MCP tools, meeting-bot participants, messaging (WhatsApp) adapters | **Not planned yet** |
+| MCP server (`check_claim`, `required_disclosures`, `explain_term`, `get_fact`; stdio and `/mcp`) | **Next** (planned, being added) |
+| Meeting-bot participants, messaging (WhatsApp) adapters | **Not planned yet** |
 
 Design background: [architecture.png](architecture.png) shows the app itself.
