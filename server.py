@@ -21,12 +21,14 @@ from fastapi.staticfiles import StaticFiles
 from opentelemetry import context as otel_context
 from opentelemetry import trace as otel_trace
 
+import a2a_agent
 import agents
 import deskchat
 import listener
 import modelarmor
 import onboard
 import sakshi
+import service
 import store
 import tracing
 import voice
@@ -1131,10 +1133,13 @@ def signed_in(cookies):
     return not CODES or any(hmac.compare_digest(cookies.get("sakshi", "").encode(), cookie_for(code).encode()) for code in CODES)
 
 
+OPEN_PATHS = ("/login", "/.well-known/agent-card.json", "/a2a/.well-known/agent-card.json")  # the Agent Card is public and holds no secret
+
+
 @app.middleware("http")
 async def gate(request: Request, call_next):
     token = request.headers.get("x-console-token") or ""  # the desk agent has the console token, not a browser cookie
-    if request.url.path == "/login" or signed_in(request.cookies) or (token and hmac.compare_digest(token.encode(), TOKEN.encode())):
+    if request.url.path in OPEN_PATHS or signed_in(request.cookies) or (token and hmac.compare_digest(token.encode(), TOKEN.encode())):
         response = await call_next(request)
         response.headers["Cache-Control"] = "no-cache"  # the page and script are small; never show a stale copy
         return response
@@ -1402,6 +1407,49 @@ async def persona_for(raw: dict = Body(...)):
     return {role: agents.persona(role, config) for role in ("seller", "customer")}
 
 
+# -- Sakshi as a service: stateless checks for a host app (the gate above requires a sign-in or the console token) ------
+@app.post("/api/v1/check")
+async def v1_check(raw: dict = Body(...)):
+    text = raw.get("text") if isinstance(raw.get("text"), str) else None
+    audio = decode(raw.get("audio_b64"), MAX_MESSAGE) if raw.get("audio_b64") else None
+    if raw.get("audio_b64") and not (audio and audio[:4] == b"RIFF"):
+        raise HTTPException(422, "audio_b64 must be a base64 WAV")
+    if not (text or audio):
+        raise HTTPException(422, "send text or audio_b64")
+    if text:
+        refused = await modelarmor.check(text)
+        if refused:
+            raise HTTPException(422, refused)
+    try:
+        return await service.check(text=text, audio=audio, product=raw.get("product"), lang=str(raw.get("lang", "")))
+    except service.UnknownProduct:
+        raise HTTPException(404, "Unknown product")
+    except Exception as error:  # the model or its reply failed: say so, never guess a verdict
+        logging.exception("v1 check failed")
+        raise HTTPException(502, f"Could not verify this turn ({type(error).__name__})")
+
+
+@app.get("/api/v1/products")
+def v1_products():
+    return service.products()
+
+
+@app.get("/api/v1/products/{product}/disclosures")
+def v1_disclosures(product: str):
+    try:
+        return service.required_disclosures(product)
+    except service.UnknownProduct:
+        raise HTTPException(404, "Unknown product")
+
+
+@app.get("/api/v1/products/{product}/terms/{term}")
+def v1_term(product: str, term: str):
+    try:
+        return service.explain_term(product, term)
+    except (service.UnknownProduct, KeyError):
+        raise HTTPException(404, "Unknown product or term")
+
+
 @app.get("/api/mode")
 def mode():
     return {"live": LIVE, "listener": listener.MODEL, "voice": voice.MODEL}
@@ -1420,3 +1468,29 @@ def compliance_desk():
 @app.get("/")
 def index():
     return FileResponse(HERE / "static" / "index.html")
+
+
+# -- A2A: the checks as an agent other agents can call. Its routes appear when its lifespan starts, so run it inside ours.
+a2a = a2a_agent.a2a_app(os.environ.get("PUBLIC_URL", "http://localhost:8765"))
+
+
+@app.on_event("startup")
+async def _a2a_start():
+    app.state.a2a_lifespan = a2a.router.lifespan_context(a2a)
+    await app.state.a2a_lifespan.__aenter__()
+
+
+@app.on_event("shutdown")
+async def _a2a_stop():
+    await app.state.a2a_lifespan.__aexit__(None, None, None)
+
+
+@app.get("/.well-known/agent-card.json")
+async def agent_card():
+    import httpx
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=a2a), base_url="http://a2a") as client:
+        card = await client.get("/a2a/.well-known/agent-card.json")
+    return Response(card.content, media_type="application/json")
+
+
+app.mount("/", a2a)  # last: the /a2a JSON-RPC route and its own card path; every route above wins first

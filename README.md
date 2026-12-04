@@ -186,3 +186,9 @@ The server refuses to start on Cloud Run without both secrets.
 - The fact sheet is one fictional product. No document retrieval beyond it.
 - Data processing is in the US. A real bank deployment in India would need in-country processing and its own review.
 - Sakshi never says a sale is approved or refused and gives no financial advice.
+
+## Sakshi as a service (built in code, not yet deployed)
+- `service.py`: channel-free core (`check`, `required_disclosures`, `explain_term`); `listener.extract_text` is the text variant of the listener.
+- HTTP (sign-in cookie or `x-console-token`): `POST /api/v1/check` (`text` or `audio_b64`, `product`, `lang`), `GET /api/v1/products`, `GET /api/v1/products/{id}/disclosures`, `GET /api/v1/products/{id}/terms/{term}`. Typed text goes through Model Armor when it is on.
+- A2A agent at `/a2a` (ADK `to_a2a`, a2a-sdk 1.4.0, protocol 1.0). The Agent Card is public at `/.well-known/agent-card.json` and `/a2a/.well-known/agent-card.json`; it declares the `x-console-token` API key. Set `PUBLIC_URL` to the service's public address so the card points at it.
+- The WebSocket protocol is written down in [docs/witness-stream.md](docs/witness-stream.md) (v0, one session at a time; v1 design).

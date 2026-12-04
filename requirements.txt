@@ -6,3 +6,4 @@ uvicorn[standard]==0.54.0
 httpx==0.29.0
 google-cloud-firestore==2.34.1
 opentelemetry-exporter-gcp-trace==1.15.0
+a2a-sdk[http-server]==1.4.0  # A2A protocol 1.0; the [http-server] extra brings sse-starlette for the JSON-RPC route

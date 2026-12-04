@@ -15,7 +15,7 @@ This guide shows how another team, a contact centre or another agent can plug th
 
 | Plane | What it carries | Today | Next |
 |---|---|---|---|
-| **Voice** | The **Witness stream**: a WebSocket where the host sends audio per speaker and receives events (claims, verdicts, nudges, hold) and Sakshi's own audio | `/ws`, used by the app. Documented as **Witness stream v0** (one play at a time, app-shaped events) | **v1**: concurrent sessions, a tenant id, a stable event schema, per-tenant keys |
+| **Voice** | The **Witness stream**: a WebSocket where the host sends audio per speaker and receives events (claims, verdicts, nudges, hold) and Sakshi's own audio | `/ws`, used by the app. Documented as [**Witness stream v0**](witness-stream.md) (one play at a time, app-shaped events) | **v1**: concurrent sessions, a tenant id, a stable event schema, per-tenant keys |
 | **Agent and control** | Calls that need an answer, not a conversation | Nothing public | `POST /api/v1/check` (a line of text or a short clip in, claims with verdicts, the true fact and page, a private note for the seller and what Sakshi would tell the customer out). An **A2A agent** with an Agent Card, registrable in Agent Registry (skill names *planned*: `check_claim`, `explain_term`, `witness_conversation`). An **MCP server**, over stdio and over HTTP at `/mcp`, with tools `check_claim`, `required_disclosures`, `explain_term` and `get_fact` (*planned*) |
 | **Back office** | What happens after a hold | Held sales in Firestore, then the **Compliance Desk** (ADK agent on Agent Runtime); a release needs the officer's confirmation | The same records for every channel, with a tenant id |
 
@@ -59,7 +59,7 @@ holds as every other channel.
 |---|---|
 | Rules engine, fact sheet with pages, listener, Sakshi's voice, held sales, Compliance Desk on Agent Runtime, PDF onboarding with human approval | **Today** |
 | Witness stream **v0** (`/ws`) as used by the app | **Today** (single play at a time) |
-| Channel-free core, `POST /api/v1/check`, A2A agent with Agent Card | **Next** (in progress; names *planned*) |
+| Channel-free core (`service.py`), `POST /api/v1/check`, `GET /api/v1/products/{id}/disclosures`, A2A agent with Agent Card at `/a2a` | **Built in code, not yet deployed** (the hosted demo does not have it until the next deploy) |
 | Witness stream **v1**, tenants and keys, contact-centre and bot adapters, Agent Registry entry | **Next** |
 | MCP server (`check_claim`, `required_disclosures`, `explain_term`, `get_fact`; stdio and `/mcp`) | **Next** (planned, being added) |
 | Meeting-bot participants, messaging (WhatsApp) adapters | **Not planned yet** |
