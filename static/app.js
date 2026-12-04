@@ -11,7 +11,7 @@ const ROLE = { seller: "Seller", customer: "Customer" };
 const OUTCOME = { held: ["Held for the officer", "bad"], released: ["Released", "good"], cancelled: ["Sale cancelled", "bad"] };
 const MARK = { ok: "✓ OK", contradiction: "✕ Contradiction", unverifiable: "? Cannot verify" };
 const TERM_STATUS = { ok: "Stated correctly", bad: "Misstated", fixed: "Corrected", sakshi: "Sakshi told the customer" };
-let ws, mic, micWanted = false, asking, state = "idle", humans = [], spent = 0, cap = 0.5, lastLine = null;
+let ws, mic, micWanted = false, micOn = false, micFailed = false, asking, state = "idle", humans = [], spent = 0, cap = 0.5, lastLine = null;
 let defaults = null, edited = { seller: false, customer: false }, sakshiSpeaking = false, muted = false, pttDown = false;
 const lines = new Map(), nudges = {}, pending = [], claimLines = {}, terms = new Map(), mirrorLines = [];
 
@@ -170,6 +170,7 @@ function setNow() {
 
 function showState(next, reason) {
   state = next;
+  if (ACTIVE.includes(next) && humans.length && !watching) startMic(); // idempotent through micWanted
   presence();
   $("ask").disabled = !["listening", "nudged"].includes(next);
   $("ask-stage").disabled = $("ask").disabled;
@@ -776,7 +777,7 @@ function micUi() { // the big mic button says what it will do now
   button.classList.toggle("held", on && !open && pttDown);
   button.setAttribute("aria-pressed", String(on && (open ? !muted : pttDown)));
   const as = humans.length === 1 ? `You speak as the ${humans[0]} · ` : "";
-  $("mic-label").textContent = !humans.length ? "You are watching" : !on ? `${as}mic off` : open ? `${as}${muted ? "paused" : "listening"}` : `${as}${pttDown ? "talking" : "hold to talk"}`;
+  $("mic-label").textContent = !humans.length ? "You are watching" : !on ? `${as}mic off` : open ? (micFailed ? "Microphone blocked or unavailable" : !micOn ? `${as}starting the microphone…` : `${as}${muted ? "paused" : "listening"}`) : `${as}${pttDown ? "talking" : "hold to talk"}`;
   button.title = !humans.length ? "You are not playing a role. Open the demo console, Roles, and pick Me." : open ? "Click to mute or unmute" : "Hold this button or the space bar to talk";
 }
 $("openmic").onchange = () => { muted = false; micUi(); };
@@ -821,16 +822,17 @@ async function startMic() {
     if (!micWanted) return detector.destroy(); // consent was withdrawn while it was loading
     mic = detector;
     await mic.start();
+    micOn = true; micFailed = false; micUi();
     trace("Microphone on");
   } catch (error) {
-    micWanted = false;
+    micWanted = false; micOn = false; micFailed = true; micUi();
     trace(`Microphone not available: ${error.message}`, "unverifiable");
-    if (view === "stage") showAlert(`The microphone is not available: ${error.message}`);
+    if (view === "stage") showAlert("Microphone blocked or unavailable: allow it in the browser bar, or pick Watch.");
   }
 }
 
 function stopMic() {
-  micWanted = false;
+  micWanted = false; micOn = false;
   if (!mic) return;
   mic.destroy();
   mic = null;
