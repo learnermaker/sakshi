@@ -90,7 +90,7 @@ native speaker.
 | Seller nudge, from the end of speech (with the 0.8 s end-of-speech wait) | median 4.8 s in a good period, 6.5 s in a slow one; p90 6.3 to 12.4 s |
 | Sakshi's first audio after she is told to speak | 0.7 to 1.0 s |
 | Same, from the end of the next utterance | median 4.0 to 4.8 s in good periods; slow periods up to a p90 of 22 s |
-| Deployed on Cloud Run, one demo play | nudge 5.6 s and 2.1 s; Sakshi 0.9 s and 1.0 s |
+| Deployed on Cloud Run (revision 00010, four AI-vs-AI plays, 4 Dec) | first nudge 2.9, 3.8 and 4.8 s, and 8.2 s on the first play after a deploy |
 
 The service speed changes from minute to minute (single listener calls took about 2.3 to 4.3 s median in different
 periods), so the latency is a range, not a promise. We aimed for a nudge in under 4 s and did not reach it. About 3 of
@@ -114,7 +114,7 @@ held and release stay policy states in `sakshi.py`.
   the guardrails (rules engine decides, only an officer releases, Sakshi never decides a sale) are shown and fixed.
   You can play the seller or the customer yourself with the microphone. There is no speaker identification: the
   microphone belongs to the role you chose. A play stops at US$0.50 (`MAX_PLAY_USD`); `MAX_DEMOS` (default 200) limits
-  plays per server run. Measured: about US$0.046 and about two minutes per play.
+  plays per server run. Measured on Cloud Run: about US$0.043 to 0.061 and about two minutes per play.
 - **Recorded replay** feeds bundled synthetic clips (`data/demo/`) through the same listener and voice. It is the
   fallback when a live play is not wanted.
 - **Branch ambience** (third-party sound effects, `static/ambience/`) is mixed into what the listener hears at 15 dB
