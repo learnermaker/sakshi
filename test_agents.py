@@ -204,6 +204,7 @@ class Desk(unittest.TestCase):
         self.addCleanup(self.client.__exit__, None, None, None)
         self.sid = server.sale["id"]
 
+    @mock.patch.object(server, "CODES", ["x"])  # the token is only required when there is a passcode
     def test_the_desk_needs_the_token(self):
         self.assertEqual(self.client.get("/api/sales").status_code, 401)
         self.assertEqual(self.client.get("/api/sales", headers=OK).json()["sales"][0]["core"], "HELD")
@@ -242,6 +243,7 @@ class Onboarding(unittest.TestCase):
         self.addCleanup(self.client.__exit__, None, None, None)
         server.session.__init__(sakshi.SHEET)
 
+    @mock.patch.object(server, "CODES", ["x"])  # the token is only required when there is a passcode
     def test_it_needs_the_token_and_a_pdf(self):
         self.assertEqual(self.client.post("/api/onboard", content=b"%PDF-1").status_code, 401)
         self.assertEqual(self.client.post("/api/onboard", content=b"not a pdf", headers=OK).status_code, 400)
@@ -269,6 +271,7 @@ class Onboarding(unittest.TestCase):
         approve.assert_called_once_with(allow_unverified=True)
         reload.assert_called_once()
 
+    @mock.patch.object(server, "CODES", ["x"])  # the token is only required when there is a passcode
     def test_restore_needs_the_token_and_reloads_the_sheet(self):
         self.assertEqual(self.client.post("/api/onboard/restore").status_code, 401)
         with mock.patch.object(server.onboard, "restore") as restore, mock.patch.object(sakshi, "reload_sheet") as reload:

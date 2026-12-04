@@ -6,6 +6,8 @@ import unittest
 os.environ["CONSOLE_TOKEN"] = "test-token"
 
 import sakshi
+from unittest import mock
+
 import server
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
@@ -185,6 +187,7 @@ class Server(unittest.TestCase):
             self.assertEqual({m["type"] for m in seen}, {"state"})
             seller.send_json({"type": "seller_ack"})  # stops the silence timer
 
+    @mock.patch.object(server, "CODES", ["x"])  # the token is only required when there is a passcode
     def test_at11_decision_needs_token_and_a_held_sale(self):
         self.assertEqual(self.client.get("/api/exceptions").status_code, 401)
         self.assertEqual(self.client.post("/api/decision", json={"decision": "release"}).status_code, 401)
