@@ -152,5 +152,44 @@ class A2A(unittest.IsolatedAsyncioTestCase):
         self.assertIn("not guaranteed", str(reply))
 
 
+class MCP(unittest.IsolatedAsyncioTestCase):
+    """Four tools over the same core: listed and called over streamable HTTP behind the gate, and over stdio."""
+
+    async def test_tools_over_http_need_the_token_and_check_claim_runs(self):
+        import httpx2
+        from mcp.client.session import ClientSession
+        from mcp.client.streamable_http import streamable_http_client
+
+        with mock.patch.object(server, "CODES", ["x"]),              mock.patch.object(listener, "extract_text", mock.AsyncMock(return_value=heard(GUARANTEED))):
+            async with server.app.router.lifespan_context(server.app):
+                transport = httpx2.ASGITransport(app=server.app)
+                async with httpx2.AsyncClient(transport=transport, base_url="http://localhost") as plain:
+                    self.assertEqual((await plain.post("/mcp/", json={})).status_code, 401)
+                async with httpx2.AsyncClient(transport=transport, base_url="http://localhost", headers={"x-console-token": "test-token"}) as http:
+                    async with streamable_http_client("http://localhost/mcp/", http_client=http) as streams:
+                        async with ClientSession(streams[0], streams[1]) as client:
+                            await client.initialize()
+                            names = [t.name for t in (await client.list_tools()).tools]
+                            result = await client.call_tool("check_claim", {"text": "12 percent guaranteed"})
+                            fact = await client.call_tool("get_fact", {"topic": "lock_in"})
+        self.assertEqual(names, ["check_claim", "required_disclosures", "explain_term", "get_fact"])
+        self.assertIn("not guaranteed", str(result.content))
+        self.assertIn("5-year lock-in", str(fact.content))
+
+    async def test_stdio_lists_the_tools(self):
+        import sys
+        from pathlib import Path
+        from mcp.client.session import ClientSession
+        from mcp.client.stdio import StdioServerParameters, stdio_client
+
+        here = Path(__file__).parent
+        params = StdioServerParameters(command=sys.executable, args=[str(here / "mcp_server.py")], cwd=str(here))
+        async with stdio_client(params) as streams:
+            async with ClientSession(streams[0], streams[1]) as client:
+                await client.initialize()
+                names = [t.name for t in (await client.list_tools()).tools]
+        self.assertEqual(names, ["check_claim", "required_disclosures", "explain_term", "get_fact"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -191,4 +191,5 @@ The server refuses to start on Cloud Run without both secrets.
 - `service.py`: channel-free core (`check`, `required_disclosures`, `explain_term`); `listener.extract_text` is the text variant of the listener.
 - HTTP (sign-in cookie or `x-console-token`): `POST /api/v1/check` (`text` or `audio_b64`, `product`, `lang`), `GET /api/v1/products`, `GET /api/v1/products/{id}/disclosures`, `GET /api/v1/products/{id}/terms/{term}`. Typed text goes through Model Armor when it is on.
 - A2A agent at `/a2a` (ADK `to_a2a`, a2a-sdk 1.4.0, protocol 1.0). The Agent Card is public at `/.well-known/agent-card.json` and `/a2a/.well-known/agent-card.json`; it declares the `x-console-token` API key. Set `PUBLIC_URL` to the service's public address so the card points at it.
+- MCP server (`mcp_server.py`, official `mcp` 2.3.0): tools `check_claim`, `required_disclosures`, `explain_term`, `get_fact`. Stdio: `python mcp_server.py`. Streamable HTTP at `/mcp/` on the app, same gate as `/api/v1` (sign-in cookie or `x-console-token`).
 - The WebSocket protocol is written down in [docs/witness-stream.md](docs/witness-stream.md) (v0, one session at a time; v1 design).

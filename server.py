@@ -25,6 +25,7 @@ import a2a_agent
 import agents
 import deskchat
 import listener
+import mcp_server
 import modelarmor
 import onboard
 import sakshi
@@ -1485,6 +1486,20 @@ async def _a2a_stop():
     await app.state.a2a_lifespan.__aexit__(None, None, None)
 
 
+mcp_app = mcp_server.http_app()
+
+
+@app.on_event("startup")
+async def _mcp_start():
+    app.state.mcp_lifespan = mcp_app.router.lifespan_context(mcp_app)
+    await app.state.mcp_lifespan.__aenter__()
+
+
+@app.on_event("shutdown")
+async def _mcp_stop():
+    await app.state.mcp_lifespan.__aexit__(None, None, None)
+
+
 @app.get("/.well-known/agent-card.json")
 async def agent_card():
     import httpx
@@ -1493,4 +1508,5 @@ async def agent_card():
     return Response(card.content, media_type="application/json")
 
 
+app.mount("/mcp", mcp_app)  # before the catch-all below; clients use /mcp/
 app.mount("/", a2a)  # last: the /a2a JSON-RPC route and its own card path; every route above wins first

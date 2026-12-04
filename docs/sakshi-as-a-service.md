@@ -9,7 +9,7 @@ This guide shows how another team, a contact centre or another agent can plug th
 ![Sakshi as a service: channels on the left, one Sakshi core in the middle, held sales and the Compliance Desk on the right.](sakshi-service.png)
 
 > **Status.** "Today" means it runs in the hosted demo. "Next" means designed but **not built**. Endpoint, skill, tool and
-> field names marked *planned* may change when the code lands. The MCP server is *planned*, not built.
+> field names marked *planned* may change when the code lands. The MCP server is built in code (not yet deployed).
 
 ## The three planes
 
@@ -61,7 +61,7 @@ holds as every other channel.
 | Witness stream **v0** (`/ws`) as used by the app | **Today** (single play at a time) |
 | Channel-free core (`service.py`), `POST /api/v1/check`, `GET /api/v1/products/{id}/disclosures`, A2A agent with Agent Card at `/a2a` | **Built in code, not yet deployed** (the hosted demo does not have it until the next deploy) |
 | Witness stream **v1**, tenants and keys, contact-centre and bot adapters, Agent Registry entry | **Next** |
-| MCP server (`check_claim`, `required_disclosures`, `explain_term`, `get_fact`; stdio and `/mcp`) | **Next** (planned, being added) |
+| MCP server (`check_claim`, `required_disclosures`, `explain_term`, `get_fact`; stdio and `/mcp`) | **Built in code, not yet deployed** (`mcp_server.py`; HTTP at `/mcp/`) |
 | Meeting-bot participants, messaging (WhatsApp) adapters | **Not planned yet** |
 
 Design background: [architecture.png](architecture.png) shows the app itself.
