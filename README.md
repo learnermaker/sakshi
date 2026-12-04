@@ -32,6 +32,7 @@ customer. Then open the compliance desk and ask the desk agent what was held and
 ![Sakshi system architecture: agents, rules engine, Google Cloud services and data stores. Code decides; models never release a sale.](docs/architecture.png)
 
 Google Cloud and Gemini marks are used only to name the products; no endorsement is implied.
+Other teams and agents can plug Sakshi into their own channels: see [Sakshi as a service](docs/sakshi-as-a-service.md) (what runs today, and what is next).
 
 ```mermaid
 flowchart LR
