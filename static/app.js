@@ -102,13 +102,16 @@ function setSpeaking(on) {
 // -- the disclosure tracker: grey not said, green stated right (or fixed), red misstated ------
 function buildTerms(list) {
   terms.clear();
-  $("terms").replaceChildren(...list.map((t) => {
+  const make = (t) => {
     const tick = el("span", "tick", "○"), st = el("span", "st", "Not said yet");
-    const li = el("li", "term", tick, el("div", "", el("b", "", t.label), t.required ? el("span", "req", "required") : ""), st);
+    const li = el("li", "term", tick, el("div", "", el("b", "", t.label)), st);
     li.dataset.status = "todo";
     terms.set(t.topic, { li, tick, st, required: t.required, status: "todo", say: t.say, label: t.label, page: t.page });
     return li;
-  }));
+  };
+  $("terms").replaceChildren(...list.filter((t) => t.required).map(make));
+  $("terms-opt").replaceChildren(...list.filter((t) => !t.required).map(make));
+  $("opt-head").hidden = !$("terms-opt").children.length;
   updateTracker();
 }
 function setTerm(topic, status, key = status) {
@@ -142,10 +145,27 @@ function updateSign() {
   const note = $("sign-note");
   note.className = `sign-note${can && missing > 0 ? " warn" : ""}`;
   if (!ACTIVE.includes(state)) note.textContent = "";
-  else if (!mine) note.textContent = "The seller agent asks to sign by itself.";
+  else if (!mine) note.textContent = "The seller agent signs by itself.";
   else if (state === "nudged") note.textContent = "Answer the nudge first.";
   else if (state === "teach_back") note.textContent = "Signing has started: teach-back is in progress.";
+  else if (!can) note.textContent = "";
   else note.textContent = missing > 0 ? `${missing} required term${missing > 1 ? "s" : ""} not said yet. Sakshi will state ${missing > 1 ? "them" : "it"} before signing.` : "All required terms are covered.";
+}
+
+// one instruction for the person at the screen, whatever the state
+function setNow() {
+  const el = $("now"), mine = humans[0];
+  document.body.dataset.part = humans.length ? mine : "watch";
+  let t = "";
+  if (!ACTIVE.includes(state)) t = "";
+  else if (state === "nudged") t = mine === "seller" ? "Now: answer Sakshi's private note" : "Now: listen; Sakshi has noted something to the seller";
+  else if (state === "teach_back") t = mine === "customer" ? "Now: your turn. Say back the key terms in your own words, then press I'm done speaking" : "Now: listen; the customer is saying the key terms back";
+  else if (state === "listening" && mine === "seller") t = "Now: speak as the seller, then press Ready to sign";
+  else if (state === "listening" && mine === "customer") t = "Now: you speak as the customer; ask, or listen to the seller";
+  else if (state === "listening") t = "Now: listen; the seller is speaking. Watch for her private note";
+  else if (state === "signing") t = "Now: listen; Sakshi is checking the required terms";
+  else t = "Now: listen";
+  el.textContent = t; el.hidden = !t;
 }
 
 function showState(next, reason) {
@@ -161,7 +181,7 @@ function showState(next, reason) {
   if (!ACTIVE.includes(next)) { stopMic(); stopAsking(); $("floorbar").hidden = true; setSpeaking(false); }
   if (next === "stopped") hush();
   if (["held", "released", "cancelled", "stopped", "idle"].includes(next)) stopAmbience();
-  updateSign(); micUi();
+  updateSign(); micUi(); setNow();
 }
 
 function resetStage() {
@@ -528,6 +548,7 @@ const handlers = {
     unpin(3500);
   },
   speak: (m) => {
+    const PURPOSE = { correction: "correcting the seller's claim", "missing term": "stating a term the seller left out", "re-explain": "explaining again what the customer missed", "teach-back": "asking the customer to say the terms back" };
     $("said").prepend(card("", el("small", "", m.voiced ? "Sakshi is saying" : "Sakshi said (caption only)"), el("div", "said", m.text)));
     trace(`Sakshi speaks (${m.why})`, "contradiction");
     if (m.topic) {
@@ -544,6 +565,7 @@ const handlers = {
     witness({ ...(m.topic ? { ...factOf(m.topic), verdict: m.why === "correction" ? "contradiction" : "None yet" } : {}), did, why });
     const line = addMsg("sakshi", m.voiced ? "Sakshi · speaking to the customer" : "Sakshi · caption only", "…");
     line.topic = m.why === "correction" ? m.topic : null;
+    line.purpose = PURPOSE[m.why] || "";
     line.node.classList.add("speaking");
     subtitle(line, m.text);
     line.pip = mirror("sakshi", "Sakshi:", ` ${m.text}`);
@@ -560,7 +582,7 @@ const handlers = {
     line.text = m.text; line.at = Date.now();
     if (!(open && open.line === line)) line.textEl.textContent = m.text;
     if (line.pip) line.pip.lastChild.textContent = ` ${m.text}`; else line.pip = mirror("sakshi", "Sakshi:", ` ${m.text}`);
-    line.whoEl.textContent = `Sakshi · speaking to the customer${m.language && m.language !== "en" ? " in " + (LANGUAGE_NAME[m.language] || m.language) : ""}`;
+    line.whoEl.textContent = `Sakshi${line.purpose ? " · " + line.purpose : " · speaking to the customer"}${m.language && m.language !== "en" ? " in " + (LANGUAGE_NAME[m.language] || m.language) : ""}`;
     lines.set(m.id, line);
     bannerLine = line;
     if (m.language === "en") subtitle(line, "");
@@ -730,10 +752,9 @@ function setHumans(list) {
   $("speaking-as").hidden = humans.length !== 1;
   if (humans.length === 1) $("speaking-as").textContent = `You speak as the ${humans[0]}`;
   $("done-stage").hidden = !humans.includes("customer");
-  $("mic-note").textContent = humans.length ? `Open floor: you play the ${humans.join(" and the ")}. Speak any time; your microphone is used for that.`
-    : "Open floor: the agents talk. Switch a role to Me in the demo console to join in.";
+  $("mic-note").textContent = humans.length ? `You play the ${humans.join(" and the ")}. Your microphone is used for that part.` : "The agents are talking. Pick Me for a role to join in.";
   if (humans.length && ACTIVE.includes(state) && !watching) startMic(); else if (!humans.length || watching) stopMic();
-  updateSign(); micUi();
+  updateSign(); micUi(); setNow();
 }
 for (const role of ["seller", "customer"]) {
   document.querySelectorAll(`input[name=${role}]`).forEach((radio) => {
@@ -754,7 +775,8 @@ function micUi() { // the big mic button says what it will do now
   button.classList.toggle("live", on && open && !muted);
   button.classList.toggle("held", on && !open && pttDown);
   button.setAttribute("aria-pressed", String(on && (open ? !muted : pttDown)));
-  $("mic-label").textContent = !humans.length ? "Mic: no role" : !on ? "Mic off" : open ? (muted ? "Muted" : "Mic open") : (pttDown ? "Talking…" : "Hold to talk");
+  const as = humans.length === 1 ? `You speak as the ${humans[0]} · ` : "";
+  $("mic-label").textContent = !humans.length ? "You are watching" : !on ? `${as}mic off` : open ? `${as}${muted ? "paused" : "listening"}` : `${as}${pttDown ? "talking" : "hold to talk"}`;
   button.title = !humans.length ? "You are not playing a role. Open the demo console, Roles, and pick Me." : open ? "Click to mute or unmute" : "Hold this button or the space bar to talk";
 }
 $("openmic").onchange = () => { muted = false; micUi(); };
@@ -1150,7 +1172,8 @@ $("st-go").onclick = async () => {
 function setStrip() {
   $("scn-strip").hidden = !scenario;
   if (!scenario) return;
-  $("scn-text").textContent = `Scenario: ${scenario.name}. ${partName(part)}. Watch for: ${scenario.watch}.`;
+  $("scn-text").textContent = `${scenario.name} · ${partName(part)}`;
+  setNow();
 }
 $("scn-change").onclick = () => {
   const open = $("scn-parts").hidden;
@@ -1161,7 +1184,6 @@ document.querySelectorAll("input[name=livepart]").forEach((r) => r.addEventListe
   part = r.value; setStrip(); $("scn-parts").hidden = true; $("scn-change").setAttribute("aria-expanded", "false");
   for (const role of ["seller", "customer"]) { const who = part === role ? "me" : "ai"; setRadio(role, who); if (ACTIVE.includes(state)) send({ type: "play_role", role, who }); }
 }));
-$("scn-end").onclick = () => $("stop").click();
 $("another").onclick = () => { stopMic(); stopAsking(); showStart(1); go("start"); };
 
 // one part only: choosing Me for one role puts the other back to AI

@@ -221,17 +221,16 @@ body.console-open .brand.small b { display:none; }
 .finding .w-cell dd > button { margin-top:6px; min-height:36px; padding:2px 12px; }
 .sales li { border-radius:2px; }
 
-/* a phone: the register keeps what she heard, what she checked, the verdict and what she did; the claim's name is in the fact */
+/* a phone: Sakshi's card first (heard, claim, check, verdict, action), then the conversation, then the tracker */
 @media (max-width:640px) {
-  #wc-claim, #w-gloss, #pip, .mic-note { display:none; }
-  #witness .w-row { grid-template-columns:minmax(0,1fr) auto; } #witness #wc-heard, #witness #wc-did { grid-column:1 / -1; }
-  #witness #wc-fact { grid-column:1; border-left:0; } #witness .w-verdict { grid-column:2; }
-  #witness .w-cell { border-top:1px solid var(--rule); } #witness .w-cell dt { display:none; }
-  #witness #wc-heard dd > span, #witness #wc-did dd > span { -webkit-line-clamp:2; } #witness #wc-fact dd > small { display:none; }
-  .conv #feed { height:calc(100dvh - 400px); min-height:240px; }
+  #pip, .mic-note { display:none; } .console-tab { display:none; }
+  .cp { display:flex; flex-direction:column; gap:8px; } .rail { display:contents; }
+  #witness { order:0; } .conv { order:1; } #tracker { order:2; }
+  #witness .w-cell { grid-template-columns:4.4rem minmax(0,1fr); padding:3px 10px; }
+  #witness #wc-fact dd > small, #w-gloss { display:none; }
+  .conv #feed { height:calc(100dvh - 520px); min-height:200px; }
   .topbar .brand.small b { font-size:1.05rem; } .topbar .mic { min-height:48px; }
 }
-
 
 /* streaming: a bubble grows with the voice; a caret shows it is still being spoken */
 .msg.streaming .text::after { content:""; display:inline-block; width:2px; height:1.05em; margin-left:2px; vertical-align:-.15em; background:currentColor; animation:caret 1s steps(1) infinite; }
@@ -333,3 +332,53 @@ body.watching .dock-sign, body.watching .console-foot { display:none; }
 .approved { max-width:68ch; padding:8px 0; align-items:flex-start; } .approved span { line-height:1.4; }
 #kb-restore { min-height:44px; }
 @media (max-width:640px) { .stage-nav { display:none; } }
+
+/* ---- stage layout: scenario bar on top, the conversation is the one scrolling column, Sakshi lives in the right rail ---- */
+.scn-strip { align-items:center; }
+.scn-line { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; min-width:0; flex:1; }
+.scn-line .now { font:600 1rem/1.3 var(--display); color:var(--margin); } .scn-line .now[hidden] { display:none; }
+.cp { grid-template-columns:minmax(0,1fr) minmax(300px,350px); gap:14px; align-items:start; }
+.rail { display:flex; flex-direction:column; gap:10px; position:static; min-width:0; } .rail > * { flex:none; }
+.conv #feed { height:calc(100dvh - 320px); min-height:300px; }
+#witness { margin:0; grid-template-columns:1fr; }
+#witness .w-seal { flex-direction:row; align-items:center; flex-wrap:wrap; gap:4px 10px; border-right:0; border-bottom:3px double var(--margin); padding:8px 12px; }
+#witness .w-seal small { margin-left:auto; }
+#witness .w-row { display:block; }
+#witness .w-cell { display:grid; grid-template-columns:6.4rem minmax(0,1fr); gap:0 8px; align-items:baseline; border-left:0; border-top:1px solid var(--rule); padding:6px 12px; }
+#witness .w-cell:first-child { border-top:0; } #witness .w-cell dt { margin:0; }
+#witness .w-cell dd > span, #witness #w-claim { -webkit-line-clamp:3; }
+.opt-head { margin:10px 0 4px; font:500 .84rem/1.2 var(--display); color:var(--muted); text-transform:none; }
+#terms-opt { display:flex; flex-wrap:wrap; gap:5px; list-style:none; margin:0; padding:0; }
+#terms-opt .term { grid-template-columns:auto auto; padding:3px 10px; gap:0 6px; } #terms-opt .term .st { display:none; }
+#terms-opt .term b { font-size:.85rem; font-weight:500; }
+.dock { position:static; } .dock-me { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; }
+.dock .mic { min-height:56px; padding:8px 22px 8px 16px; font-size:1.05rem; }
+.dock-teach:has(.chip.grey) { display:none; }
+.dock-done { display:grid; gap:2px; }
+body[data-part=watch] .dock-me, body[data-part=watch] .dock-teach, body[data-part=watch] #ask-stage { display:none; }
+body[data-part=customer] .dock-sign, body[data-part=seller] .dock-done { display:none; }
+body[data-part=customer] #mic-label, body[data-part=seller] #mic-label { white-space:normal; }
+@media (min-width:861px) {
+  .cp { grid-template-columns:minmax(0,1fr) minmax(300px,350px); align-items:stretch; flex:1; min-height:0; }
+  .rail { overflow-y:auto; min-height:0; } .dock, .scn-strip, #alert, .topbar { flex:none; }
+  .conv #feed { height:auto; flex:1; }
+}
+@media (max-width:860px) {
+  .cp { grid-template-columns:minmax(0,1fr); } .rail { order:-1; }
+  #witness .w-cell { grid-template-columns:5.6rem minmax(0,1fr); }
+  #witness .w-cell:first-child, #witness #wc-did { grid-column:auto; }
+  .conv #feed { height:calc(100dvh - 120px); min-height:320px; }
+  .scn-strip { gap:6px; }
+}
+/* compact witness card so the tracker is visible under it at 1280x720 */
+#witness .w-seal { padding:6px 12px; gap:2px 8px; } #witness .w-seal > img { width:22px; height:22px; }
+#witness .w-seal .kb { padding:1px 8px; min-height:0; font-size:.8rem; margin-left:auto; } #witness .w-seal small { margin-left:0; }
+#witness .w-cell { grid-template-columns:5.2rem minmax(0,1fr); padding:4px 12px; }
+#witness .w-cell dt { font-size:.78rem; } #witness .w-cell dd { font-size:.9rem; line-height:1.3; }
+#witness .w-cell dd > span, #witness #w-claim { -webkit-line-clamp:2; }
+#witness .w-cell dd > small { -webkit-line-clamp:1; font-size:.78rem; margin-top:1px; }
+#witness #wc-did dd > small { -webkit-line-clamp:2; }
+#witness .verdict { font-size:.95rem; padding:0 8px; }
+.tracker { padding:8px 12px; } .tracker .track-head h2 { font-size:1rem; } .term { padding:4px 8px; }
+body[data-part=watch] .dock:not(:has(#outcome-box:not([hidden]))) { display:none; }
+@media (max-width:640px) { .rail { display:contents; } #pip { display:none; } .cp { display:flex; flex-direction:column; } .dock { position:sticky; bottom:0; } }
