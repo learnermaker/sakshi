@@ -1193,6 +1193,8 @@ def require(request, token):
     """The console token, or (when there is a passcode) a signed-in browser: the officer's desk is for people we let in."""
     if token and hmac.compare_digest(token.encode(), TOKEN.encode()):
         return
+    if not CODES and not os.environ.get("K_SERVICE"):
+        return  # a local run with no passcode: nobody to keep out, and no sign-in page to reach this from
     if not (CODES and signed_in(request.cookies)):
         raise HTTPException(401, "Wrong or missing console token")
 

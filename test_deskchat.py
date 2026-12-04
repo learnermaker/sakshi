@@ -189,6 +189,23 @@ if __name__ == "__main__":
 
 
 class Gate(unittest.TestCase):
+    def test_no_passcode_is_open_locally_but_never_on_cloud_run(self):
+        import os
+        import server
+        from fastapi import HTTPException
+        old, req = server.CODES, type("R", (), {"cookies": {}})()
+        server.CODES = []
+        try:
+            server.require(req, None)  # local, no passcode: allowed
+            os.environ["K_SERVICE"] = "sakshi"
+            try:
+                with self.assertRaises(HTTPException):
+                    server.require(req, None)
+            finally:
+                del os.environ["K_SERVICE"]
+        finally:
+            server.CODES = old
+
     def test_console_token_passes_the_passcode_gate(self):
         import server
         from fastapi.testclient import TestClient
