@@ -396,3 +396,12 @@ body[data-part=watch] .dock:not(:has(#outcome-box:not([hidden]))) { display:none
 .term b { font-size:1rem; } #terms-opt .term b { font-size:.9rem; }
 .mk, .msg .mk { font-size:.8125rem; }
 @media (min-width:861px) { .cp { grid-template-columns:minmax(0,1fr) minmax(330px,390px); } }
+
+/* nav links share one baseline; the three parts are separate cards */
+.topnav { align-items:center; }
+.topnav a, .topnav .linkish { display:inline-flex; align-items:center; min-height:44px; padding:0; margin:0; line-height:1.2; font:600 1rem/1.2 var(--display); vertical-align:middle; }
+.parts { gap:14px; border:0; background:none; }
+.part { background:var(--card); border:1px solid var(--rule); border-top:3px solid var(--teal); }
+.part + .part { border-left:1px solid var(--rule); }
+.part:hover { background:var(--teal-bg); border-top-color:var(--margin); }
+@media (max-width:640px) { .part + .part { border-top:3px solid var(--teal); } .part:hover { border-top-color:var(--margin); } }
