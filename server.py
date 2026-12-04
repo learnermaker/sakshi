@@ -1486,12 +1486,15 @@ async def _a2a_stop():
     await app.state.a2a_lifespan.__aexit__(None, None, None)
 
 
-mcp_app = mcp_server.http_app()
+async def mcp_delegate(scope, receive, send):
+    """/mcp: the streamable-HTTP app is built fresh at each startup, because its session manager can run only once."""
+    await app.state.mcp_app(scope, receive, send)
 
 
 @app.on_event("startup")
 async def _mcp_start():
-    app.state.mcp_lifespan = mcp_app.router.lifespan_context(mcp_app)
+    app.state.mcp_app = mcp_server.http_app()
+    app.state.mcp_lifespan = app.state.mcp_app.router.lifespan_context(app.state.mcp_app)
     await app.state.mcp_lifespan.__aenter__()
 
 
@@ -1508,5 +1511,5 @@ async def agent_card():
     return Response(card.content, media_type="application/json")
 
 
-app.mount("/mcp", mcp_app)  # before the catch-all below; clients use /mcp/
+app.mount("/mcp", mcp_delegate)  # before the catch-all below; clients use /mcp/
 app.mount("/", a2a)  # last: the /a2a JSON-RPC route and its own card path; every route above wins first
