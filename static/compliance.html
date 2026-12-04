@@ -15,8 +15,8 @@
   <div id="login" class="box" hidden>
     <h2>Sign in first</h2>
     <p>Sign in with the passcode on the <a href="/">main page</a> first, then come back here.</p>
-    <details class="tools"><summary>Desk agent or API access: use the console token</summary>
-      <div class="row"><input id="token" type="password" autocomplete="off" aria-label="Console token"><button id="use-token" class="primary">Open the desk</button></div></details>
+    <div hidden>
+      <div class="row"><input id="token" type="password" autocomplete="off" aria-label="Console token"><button id="use-token" class="primary">Open the desk</button></div></div>
   </div>
   <p id="error" role="alert" class="muted"></p>
   <div class="desk" id="desk" hidden>
@@ -37,7 +37,7 @@
     <p id="onboard-state" class="muted" role="status"></p>
     <div id="candidate"></div>
   </section>
-  <p class="limits">A held sale stays held until a person releases or cancels it, with a reason. The core-banking system here is a mock that shows what a real one would receive. Sales are kept in memory on this server only.</p>
+  <p class="limits">A held sale stays held until a person releases or cancels it, with a reason. The core-banking system here is a mock that shows what a real one would receive. Held sales are stored with their audit trail.</p>
 </div>
 <script src="/static/compliance.js"></script>
 </body>

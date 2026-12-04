@@ -405,3 +405,4 @@ body[data-part=watch] .dock:not(:has(#outcome-box:not([hidden]))) { display:none
 .part + .part { border-left:1px solid var(--rule); }
 .part:hover { background:var(--teal-bg); border-top-color:var(--margin); }
 @media (max-width:640px) { .part + .part { border-top:3px solid var(--teal); } .part:hover { border-top-color:var(--margin); } }
+.desk-head { align-items:center; } .desk-head .brand { display:inline-flex; align-items:center; gap:10px; } .desk-head h1 { margin:0 0 2px; }
