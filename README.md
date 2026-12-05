@@ -1,6 +1,8 @@
 # Sakshi: a witness at the bank desk
 
-Sakshi is the witness in the room. With the customer's consent she **hears** every line of a bank product sale, in
+Sakshi is the witness in the room. The name is Sanskrit साक्षी (*sākṣī*, from *sa* + *akṣi*, "with the eye"): one who
+sees directly. Tamil says சாட்சி and Malayalam സാക്ഷി; in Indian philosophy the *sākṣī* is the witness that watches
+silently, which is how she behaves until a rule is broken. With the customer's consent she **hears** every line of a bank product sale, in
 whatever languages the branch mixes (tested so far in Tamil-English and Malayalam-English; the models are not tied to them). For each claim about the product ("12 percent returns guaranteed", "lock-in
 is three years") she **analyses** it: what was claimed, against which fact in the product's fact sheet, and from which
 section of the bank's own document that fact comes (with the page, when the fact sheet was onboarded from a PDF). Then she **decides** what to do, and only four things are
