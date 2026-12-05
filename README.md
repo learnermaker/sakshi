@@ -1,5 +1,11 @@
 # Sakshi: a witness at the bank desk
 
+**Most voice agents are built to talk. Sakshi is built to stay quiet until the rules say she should speak.**
+
+- **Code decides, models don't.** Gemini listens and speaks; a rules engine chooses whether she stays silent, nudges the seller, speaks to the customer or holds the sale.
+- **She never approves or refuses a sale.** Only a human officer releases a held one.
+- **Measured honestly.** 30 of 30 false claims caught on synthetic clips, also under 5 dB crowd babble; at 0 dB she starts flagging true statements, and we say so (see [What we measured](#what-we-measured)).
+
 **Demo video (2 min):** https://www.youtube.com/watch?v=j3-iiQ2MTQU ·
 **Live demo:** https://sakshi-823775248620.us-central1.run.app (passcode required) ·
 Built for [Build with Google Gemini 2026](https://hack2skill.com/event/buildwithgemini) (Hack2skill), challenge "Customer & Frontline Voice Agents".
