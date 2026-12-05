@@ -33,8 +33,8 @@ Two things. **Sakshi** is the product a bank would run: the listener, the rules 
 the bank's PDF, the counter screens, the Compliance Desk agent and the check API, A2A agent and MCP server. The
 **sale simulator** exists only so you can meet her without a branch: an AI seller and an AI customer (two more Live
 agents), four scenarios, your own part by microphone, a demo console and a mock core-banking system. Sakshi in the
-simulator is the same code that would sit at a counter. The cost per sale quoted below counts Sakshi only; the
-simulator's AI voices are extra.
+simulator is the same code that would sit at a counter. The cost of a 15-minute sale below (about US$0.05 to 0.07)
+counts Sakshi only; the cost of an AI-vs-AI play also includes the simulator's two voices.
 
 ![What we built: the sale simulator feeds Sakshi's core (listener, rules engine, voice, key facts, Compliance Desk, check API, A2A, MCP), running on Google Cloud: Agent Platform, Agent Runtime, Cloud Run, Firestore, Model Armor, Secret Manager, Cloud Trace.](docs/what-we-built.png)
 
