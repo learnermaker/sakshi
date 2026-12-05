@@ -87,10 +87,10 @@ Everything runs on Gemini Enterprise Agent Platform (Vertex AI) in enterprise mo
 Credentials; there is no API key in the browser or the server image. Listener on the `us` endpoint, Live and the
 server in `us-central1`. None is in India.
 
-**Gemini 4.** The models are settings, not code: `LISTENER_MODEL` and `VOICE_MODEL` (defaults `gemini-3.8-flash` and
-`gemini-3.8-live`, listed on Agent Platform until at least September 2027). Gemini 4 Hydrogen is already on Agent
-Platform; Gemini 4 Live (2 December 2026) is in preview in the Gemini API and not yet on Agent Platform. Sakshi has not
-been run on Gemini 4: moving her means changing those two settings and rerunning the clip set.
+**Gemini 4 Live.** Sakshi's voice and the simulator's two agents run on `gemini-3.8-live`, and the model is a setting
+(`VOICE_MODEL`), not code. Google released Gemini 4 Live on 2 December 2026, with audio latency it reports as over 3x
+lower; it is in preview in AI Studio and the Gemini Live API and not yet on Agent Platform, where Sakshi runs. We have
+not run Sakshi on it. Moving her means changing that setting once it reaches Agent Platform and rerunning the plays.
 
 | Part | File |
 |---|---|
