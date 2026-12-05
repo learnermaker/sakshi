@@ -23,7 +23,7 @@ information or by giving misleading information" as mis-selling. Branches sell i
 with English, and a wrong sentence is gone as soon as it is said. Sakshi turns it into a checked, recorded moment.
 The directions do not require a tool like this; this is a prototype of one way to do it.
 
-**Try it.** Open the deployed demo (ask the team for the passcode) and press **Start a sale**. AI plays the seller and
+**Try it.** Open the deployed demo (the passcode is in the submission form) and press **Start a sale**. AI plays the seller and
 the customer unless you take a role. Watch Sakshi's pill on the seller's screen: Listening, Nudged you, Speaking to the
 customer. Then open the compliance desk and ask the desk agent what was held and why.
 
@@ -32,7 +32,8 @@ customer. Then open the compliance desk and ask the desk agent what was held and
 Two things. **Sakshi** is the product a bank would run: the listener, the rules engine, her voice, the key facts from
 the bank's PDF, the counter screens, the Compliance Desk agent and the check API, A2A agent and MCP server. The
 **sale simulator** exists only so you can meet her without a branch: an AI seller and an AI customer (two more Live
-agents), four scenarios, your own part by microphone, a demo console and a mock core-banking system. Sakshi in the
+agents), four scenarios, branch noise you choose (sound effects mixed into what Sakshi hears), your own part by
+microphone, a demo console and a mock core-banking system. Sakshi in the
 simulator is the same code that would sit at a counter. The cost of a 15-minute sale below (about US$0.05 to 0.07)
 counts Sakshi only; the cost of an AI-vs-AI play also includes the simulator's two voices.
 
