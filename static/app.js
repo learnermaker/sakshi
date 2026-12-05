@@ -1103,6 +1103,9 @@ const PARTS = [
 ];
 const BREAK_HER = ["Say a wrong number, like 15%", "Interrupt her while she speaks", "Mix Tamil and English in one sentence", "Stay quiet after her note", "Ask something that is not in the key facts"];
 let scenario = null, part = "watch";
+const NOISE = { off: "quiet", low: "busy branch", high: "very busy" };  // the setting the server knows -> what the person reads
+const noiseLevel = () => radio("noise") || "low";
+let playNoise = "low";  // the level the running play started with
 const partName = (id) => ({ watch: "You are watching", seller: "You are the seller", customer: "You are the customer" })[id];
 
 function showStart(step) {
@@ -1115,7 +1118,7 @@ function showStart(step) {
       const row = el("button", "scen-row", el("b", "", sc.name), el("span", "", sc.happens), el("span", "", sc.does), el("span", "", sc.tell));
       row.setAttribute("role", "radio"); row.setAttribute("aria-checked", String(scenario?.id === sc.id));
       if (off) { row.disabled = true; row.append(el("em", "soon", "Needs one more server setting; not available yet")); }
-      row.onclick = () => { scenario = sc; part = sc.part; showStart(2); };
+      row.onclick = () => { scenario = sc; part = sc.part; setRadio("noise", "low"); showStart(2); };  // Busy branch for every scenario
       $("scenarios").append(row);
     }
   }
@@ -1165,8 +1168,9 @@ $("st-go").onclick = async () => {
   if (defaults?.sheet?.source === "PDF" && !$("st-use-approved").checked) { // guard: a scenario starts on the default key facts unless the approved ones are chosen
     try { await restoreFacts(); } catch (error) { $("st-error").textContent = `${error.message} Tick "Use the key facts I approved" to start with the sheet that is live.`; $("st-error").hidden = false; return; }
   }
-  const settings = { ...readSetup(), ...scenario.settings, seller: part === "seller" ? "me" : "ai", customer: part === "customer" ? "me" : "ai" };
+  const settings = { ...readSetup(), ...scenario.settings, ambience: playNoise = noiseLevel(), seller: part === "seller" ? "me" : "ai", customer: part === "customer" ? "me" : "ai" };
   for (const role of ["seller", "customer"]) setRadio(role, settings[role]);
+  setRadio("ambience", settings.ambience);
   begin({ type: "start_play", settings });
 };
 
@@ -1174,7 +1178,7 @@ $("st-go").onclick = async () => {
 function setStrip() {
   $("scn-strip").hidden = !scenario;
   if (!scenario) return;
-  $("scn-text").textContent = `${scenario.name} · ${partName(part)}`;
+  $("scn-text").textContent = `${scenario.name} · ${partName(part)} · Branch noise: ${NOISE[playNoise]}`;
   setNow();
 }
 $("scn-change").onclick = () => {
@@ -1203,7 +1207,8 @@ const many = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 function didSummary(label, reason) {
   const bits = [stats.notes && many(stats.notes, "private note"), stats.fixed && `${stats.fixed} fixed by the seller`,
     stats.spoken && `${many(stats.spoken, "correction")} to the customer`, stats.reexp && "1 re-explanation"].filter(Boolean);
-  return `What Sakshi did: ${bits.join(", ") || "nothing needed her"}. ${label}${reason ? ": " + reason : "."}`;
+  const noisy = scenario ? ` Branch noise: ${NOISE[playNoise]}.` : "";
+  return `What Sakshi did: ${bits.join(", ") || "nothing needed her"}. ${label}${reason ? ": " + reason : "."}${noisy}`;
 }
 
 // -- the fact sheet she checks against, one click from the strip -----------------------------------------

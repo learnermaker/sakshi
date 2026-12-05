@@ -130,6 +130,9 @@ held and release stay policy states in `sakshi.py`.
   fallback when a live play is not wanted.
 - **Branch ambience** (third-party sound effects, `static/ambience/`) is mixed into what the listener hears at 15 dB
   (low) or 5 dB (high) over the speech, and played softly on the stage.
+  The scenario card has a **Branch noise** control: Quiet (off), Busy branch (low, the default for every scenario) or
+  Very busy (high, 5 dB). Sakshi hears the seller through the level picked; the level shows in the scenario bar and in
+  the outcome card. The console setting is the same switch.
 - **Compliance desk** (`/compliance`): held sales with the transcript, the clips, the claim, the fact and its source,
   the seller's self-corrections and the reason trail. An officer releases or cancels with a reason; a mock core-banking
   status goes from HELD to RELEASED or CANCELLED with a time.

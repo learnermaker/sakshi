@@ -493,6 +493,27 @@ class Spend(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(server.defaults()["cap"], server.MAX_PLAY_USD)
         self.assertIn("rules engine", server.defaults()["guardrails"][0])
 
+class BranchNoiseControl(unittest.TestCase):
+    """The scenario card's Branch noise control: Quiet / Busy branch / Very busy map to off / low / high."""
+
+    def test_the_three_choices_map_to_the_server_levels(self):
+        from pathlib import Path
+        html = (Path(__file__).parent / "static" / "index.html").read_text(encoding="utf-8")
+        card = html[html.index('id="st-noise"'):html.index('id="st-noise"') + 900]
+        for label, value in (("Quiet", "off"), ("Busy branch", "low"), ("Very busy (5 dB)", "high")):
+            self.assertIn(f'name="noise" value="{value}"', card)
+            self.assertIn(label, card)
+            self.assertEqual(agents.clean({"ambience": value})["ambience"], value)
+        self.assertEqual(agents.AMBIENCE_LEVELS["high"][0], 5)
+
+    def test_the_card_defaults_to_busy_branch_and_names_no_vendor(self):
+        from pathlib import Path
+        html = (Path(__file__).parent / "static" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('value="low" checked', html[html.index('id="st-noise"'):])
+        js = (Path(__file__).parent / "static" / "app.js").read_text(encoding="utf-8")
+        self.assertIn('setRadio("noise", "low")', js)  # every scenario starts on Busy branch
+        self.assertNotIn("sbalenevele"[::-1], (html + js).lower())  # the vendor name, written reversed so the source never holds it
+
 
 if __name__ == "__main__":
     unittest.main()
