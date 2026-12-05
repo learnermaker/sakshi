@@ -34,7 +34,7 @@ and the US SEC's [Regulation Best Interest](https://www.sec.gov/tm/regulation-be
 against any of them; she helps with the shared part: say the facts right, check the customer understood, keep a record.
 Listening needs the customer's consent first (India's DPDP Act 2023).
 
-**Try it.** Open the deployed demo (the passcode is in the submission form) and press **Start a sale**. AI plays the seller and
+**Try it.** Open the deployed demo (a one-click access link is in the submission form) and press **Start a sale**. AI plays the seller and
 the customer unless you take a role. Watch Sakshi's pill on the seller's screen: Listening, Nudged you, Speaking to the
 customer. Then open the compliance desk and ask the desk agent what was held and why.
 
