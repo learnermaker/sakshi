@@ -8,7 +8,7 @@ This guide shows how another team, a contact centre or another agent can plug th
 
 ![Sakshi as a service: channels on the left, one Sakshi core in the middle, held sales and the Compliance Desk on the right.](sakshi-service.png)
 
-> **Status.** "Today" means it is deployed on the hosted demo (revision `sakshi-00010-mlb`). "Next" means designed but
+> **Status.** "Today" means it is deployed on the hosted demo (revision `sakshi-00011-sjc`). "Next" means designed but
 > **not built**. Everything except the public Agent Card needs sign-in or the `x-console-token` header.
 
 ## The three planes
