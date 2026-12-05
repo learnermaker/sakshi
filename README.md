@@ -27,6 +27,17 @@ The directions do not require a tool like this; this is a prototype of one way t
 the customer unless you take a role. Watch Sakshi's pill on the seller's screen: Listening, Nudged you, Speaking to the
 customer. Then open the compliance desk and ask the desk agent what was held and why.
 
+## What we built
+
+Two things. **Sakshi** is the product a bank would run: the listener, the rules engine, her voice, the key facts from
+the bank's PDF, the counter screens, the Compliance Desk agent and the check API, A2A agent and MCP server. The
+**sale simulator** exists only so you can meet her without a branch: an AI seller and an AI customer (two more Live
+agents), four scenarios, your own part by microphone, a demo console and a mock core-banking system. Sakshi in the
+simulator is the same code that would sit at a counter. The cost per sale quoted below counts Sakshi only; the
+simulator's AI voices are extra.
+
+![What we built: the sale simulator feeds Sakshi's core (listener, rules engine, voice, key facts, Compliance Desk, check API, A2A, MCP), running on Google Cloud: Agent Platform, Agent Runtime, Cloud Run, Firestore, Model Armor, Secret Manager, Cloud Trace.](docs/what-we-built.png)
+
 ## How it works
 
 ![Sakshi system architecture: agents, rules engine, Google Cloud services and data stores. Code decides; models never release a sale.](docs/architecture.png)
