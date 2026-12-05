@@ -63,7 +63,10 @@ if not os.environ.get("CONSOLE_TOKEN"):
     print(f"Compliance console token for this run: {TOKEN}")
 LOGIN = ('<!doctype html><meta name="viewport" content="width=device-width"><title>Sakshi</title>'
          '<form method="post" action="/login"><label>Passcode <input name="code" type="password" required></label> '
-         '<button>Enter</button></form>')
+         '<button>Enter</button></form>'
+         # a link ending #code=... signs in at once; the part after # never leaves the browser
+         '<script>var c=new URLSearchParams(location.hash.slice(1)).get("code");if(c){history.replaceState(null,"",location.pathname);'
+         'var f=document.forms[0];f.code.value=c;f.submit()}</script>')
 
 app = FastAPI()
 

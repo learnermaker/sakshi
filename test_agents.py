@@ -493,6 +493,13 @@ class Spend(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(server.defaults()["cap"], server.MAX_PLAY_USD)
         self.assertIn("rules engine", server.defaults()["guardrails"][0])
 
+class JudgeLink(unittest.TestCase):
+    def test_login_page_signs_in_from_the_hash(self):
+        self.assertIn("location.hash", server.LOGIN)
+        self.assertIn("replaceState", server.LOGIN)
+        self.assertIn("f.submit()", server.LOGIN)
+
+
 class BranchNoiseControl(unittest.TestCase):
     """The scenario card's Branch noise control: Quiet / Busy branch / Very busy map to off / low / high."""
 

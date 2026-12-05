@@ -205,6 +205,8 @@ The server refuses to start on Cloud Run without both secrets.
 
 ## Limits
 
+- Judge sign-in link: `https://<app>/#code=<judge code>` signs in at once (the part after `#` is not sent to the server, so it stays out of request logs and the Referer header). The judge code is separate from the team passcode and is rotated after judging. A link that holds the code stays in the judge's browser history.
+
 - Cloud Trace: one trace per utterance on the hosted demo (37 spans in the measured one). Model Armor screens typed text only (persona edits, desk chat), not audio.
 - A play ends by itself: 2 minutes with nobody speaking, 30 seconds with every screen closed, 12 minutes at most (a
   watchdog independent of the floor loop). A second visitor is told when the running play will free up.
