@@ -413,3 +413,7 @@ body[data-part=watch] .dock:not(:has(#outcome-box:not([hidden]))) { display:none
 .hero-art { width:100%; height:auto; justify-self:end; }
 @media (max-width:860px) { .hero-row { grid-template-columns:1fr; } .hero-art { max-width:260px; justify-self:start; } }
 @media (max-width:640px) { .hero-art { display:none; } }
+
+/* branch noise control: square, same height as the other card buttons */
+#st-noise .seg label { border-radius:0; min-height:44px; display:inline-flex; align-items:center; }
+#st-noise small { display:block; margin-top:6px; max-width:60ch; }
