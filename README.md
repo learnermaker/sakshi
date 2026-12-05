@@ -23,6 +23,17 @@ information or by giving misleading information" as mis-selling. Branches sell i
 with English, and a wrong sentence is gone as soon as it is said. Sakshi turns it into a checked, recorded moment.
 The directions do not require a tool like this; this is a prototype of one way to do it.
 
+**The same duty elsewhere.** Insurance in India has IRDAI's Customer Information Sheet before the sale, in a regional
+language on request ([2024 policyholder-protection master circular](https://www.teamleaseregtech.com/updates/article/35059/irdai-issued-master-circular-on-protection-of-policyholders-interests-/));
+mutual fund distributors follow the [AMFI code of conduct](https://amfiindia.com/downloads/revised-code-conduct-of-inter-mf)
+reviewed by SEBI. Abroad: the UK FCA's [Consumer Duty consumer-understanding outcome](https://handbook.fca.org.uk/handbook/PRIN/2A/5.html),
+the EU's [MiFID II record-keeping](https://www.esma.europa.eu/mt/publications-and-data/interactive-single-rulebook/mifid-ii/article-16-organisational-requirements)
+and [Insurance Distribution Directive Art. 20](https://www.legislation.gov.uk/eudr/2016/97/article/20), Singapore's
+[MAS Fair Dealing Guidelines](https://www.mas.gov.sg/news/media-releases/2024/mas-expands-application-of-fair-dealing-guidelines)
+and the US SEC's [Regulation Best Interest](https://www.sec.gov/tm/regulation-best-interest). Sakshi is not certified
+against any of them; she helps with the shared part: say the facts right, check the customer understood, keep a record.
+Listening needs the customer's consent first (India's DPDP Act 2023).
+
 **Try it.** Open the deployed demo (the passcode is in the submission form) and press **Start a sale**. AI plays the seller and
 the customer unless you take a role. Watch Sakshi's pill on the seller's screen: Listening, Nudged you, Speaking to the
 customer. Then open the compliance desk and ask the desk agent what was held and why.
